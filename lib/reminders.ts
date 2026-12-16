@@ -1,0 +1,8 @@
+import * as Notifications from 'expo-notifications';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+const REMINDER_ID_KEY = 'bodyreset.reminderId'; const REMINDER_HOUR_KEY = 'bodyreset.reminderHour';
+Notifications.setNotificationHandler({ handleNotification: async () => ({ shouldShowAlert: true, shouldPlaySound: false, shouldSetBadge: false }) });
+export async function enableDailyReminder(hour = 9) { const permission = await Notifications.requestPermissionsAsync(); if (!permission.granted) return { enabled: false }; if (Notifications.setNotificationChannelAsync) await Notifications.setNotificationChannelAsync('bodyreset', { name: 'BodyReset reminders', importance: Notifications.AndroidImportance.DEFAULT }); const existing = await AsyncStorage.getItem(REMINDER_ID_KEY); if (existing) await Notifications.cancelScheduledNotificationAsync(existing); const id = await Notifications.scheduleNotificationAsync({ content: { title: 'Your BodyReset moment', body: 'A small step today still counts. Log your movement, water, or meals.' }, trigger: { type: Notifications.SchedulableTriggerInputTypes.DAILY, hour, minute: 0 } }); await AsyncStorage.setItem(REMINDER_ID_KEY, id); await AsyncStorage.setItem(REMINDER_HOUR_KEY, String(hour)); return { enabled: true }; }
+export async function disableDailyReminder() { const id = await AsyncStorage.getItem(REMINDER_ID_KEY); if (id) await Notifications.cancelScheduledNotificationAsync(id); await AsyncStorage.removeItem(REMINDER_ID_KEY); }
+export async function loadReminderEnabled() { return Boolean(await AsyncStorage.getItem(REMINDER_ID_KEY)); }
+export async function loadReminderHour() { const value = await AsyncStorage.getItem(REMINDER_HOUR_KEY); return value ? Number(value) : 9; }

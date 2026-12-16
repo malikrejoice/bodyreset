@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "BodyReset",
+    "slug": "bodyreset",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "bodyreset",
+    "userInterfaceStyle": "automatic",
+    "icon": "./assets/bodyreset-logo.png",
+    "splash": {
+      "image": "./assets/bodyreset-logo.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#FFFFFF"
+    },
+    "plugins": [
+      "expo-router"
+    ],
+    "android": {
+      "package": "com.bodyreset.app"
+    },
+    "ios": {
+      "bundleIdentifier": "com.bodyreset.app"
+    },
+    "extra": {
+      "router": {
+        "origin": false
+      },
+      "eas": {
+        "projectId": "288e180e-5550-4bde-b1b0-bad95353e63b"
+      }
+    }
+  }
+}

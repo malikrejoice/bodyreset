@@ -1,0 +1,14 @@
+import { router } from 'expo-router';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Button } from '@/components/Button';
+import { colors, spacing, typography } from '@/constants/theme';
+
+const goals = ['Build consistency', 'Get stronger', 'Improve mobility', 'Increase energy'];
+const levels = ['Beginner', 'Returning', 'Experienced'];
+const diets = ['No preference', 'Vegetarian', 'Vegan'];
+
+export default function Setup() { const [goal,setGoal]=useState(goals[0]); const [level,setLevel]=useState(levels[0]); const [diet,setDiet]=useState(diets[0]); const save=async()=>{await AsyncStorage.setItem('bodyreset.setup',JSON.stringify({goal,level,diet}));router.replace('/(tabs)')}; return <ScrollView contentContainerStyle={styles.container}><Text style={styles.eyebrow}>PERSONALIZE</Text><Text style={styles.title}>Make your reset feel like yours.</Text><Text style={styles.copy}>Choose a starting point. You can change these preferences later.</Text><Choice title="What is your main goal?" options={goals} value={goal} onChange={setGoal}/><Choice title="What is your experience level?" options={levels} value={level} onChange={setLevel}/><Choice title="What food style fits you?" options={diets} value={diet} onChange={setDiet}/><Button title="Continue to BodyReset" onPress={save}/><Text style={styles.note}>You can skip or update these choices anytime.</Text></ScrollView> }
+function Choice({title,options,value,onChange}:{title:string;options:string[];value:string;onChange:(value:string)=>void}){return <View style={styles.group}><Text style={styles.label}>{title}</Text><View style={styles.options}>{options.map(option=><Pressable accessibilityRole="radio" accessibilityState={{selected:value===option}} key={option} onPress={()=>onChange(option)} style={[styles.option,value===option&&styles.selected]}><Text style={[styles.optionText,value===option&&styles.selectedText]}>{option}</Text></Pressable>)}</View></View>}
+const styles=StyleSheet.create({container:{padding:spacing.xl,backgroundColor:colors.background,flexGrow:1,justifyContent:'center'},eyebrow:{...typography.caption,color:colors.primary,fontWeight:'700'},title:{...typography.display,color:colors.ink,marginTop:spacing.sm},copy:{...typography.body,color:colors.muted,marginTop:spacing.sm,marginBottom:spacing.lg},group:{marginBottom:spacing.lg},label:{fontSize:15,fontWeight:'700',color:colors.ink,marginBottom:spacing.sm},options:{gap:spacing.sm},option:{borderWidth:1,borderColor:colors.border,borderRadius:14,padding:spacing.md,backgroundColor:colors.background},selected:{borderColor:colors.primary,backgroundColor:colors.surface},optionText:{color:colors.ink,fontSize:15},selectedText:{color:colors.primary,fontWeight:'700'},note:{fontSize:12,color:colors.muted,textAlign:'center',marginTop:spacing.md}});

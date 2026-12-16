@@ -1,0 +1,2 @@
+import { PropsWithChildren } from 'react'; import { StyleSheet, View } from 'react-native'; import { colors, spacing } from '@/constants/theme';
+export function Card({children}:PropsWithChildren){return <View style={styles.card}>{children}</View>} const styles=StyleSheet.create({card:{backgroundColor:colors.surface,borderRadius:22,padding:spacing.lg,marginBottom:spacing.md,borderWidth:1,borderColor:'#E8F0EB',shadowColor:'#18352A',shadowOpacity:.07,shadowRadius:16,shadowOffset:{width:0,height:6},elevation:2}});

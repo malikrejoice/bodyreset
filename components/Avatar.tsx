@@ -1,0 +1,3 @@
+import { Image, StyleSheet, Text, View } from 'react-native'; import { colors } from '@/constants/theme';
+export function Avatar({ name, uri }: { name?: string; uri?: string }) { const initials=(name?.trim().split(/\s+/).slice(0,2).map(part=>part[0]).join('')||'BR').toUpperCase(); return <View accessibilityLabel={`Profile avatar ${initials}`} style={styles.avatar}>{uri?<Image source={{uri}} style={styles.image}/>:<Text style={styles.text}>{initials}</Text>}</View>; }
+const styles=StyleSheet.create({avatar:{width:64,height:64,borderRadius:32,backgroundColor:colors.primary,alignItems:'center',justifyContent:'center',marginBottom:8,overflow:'hidden'},image:{width:'100%',height:'100%'},text:{color:colors.accent,fontSize:22,fontWeight:'700'}});
