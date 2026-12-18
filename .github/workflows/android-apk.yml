@@ -40,13 +40,23 @@ jobs:
 
       - name: Write environment file
         run: |
-          {
-            echo "EXPO_PUBLIC_SUPABASE_URL=${{ secrets.EXPO_PUBLIC_SUPABASE_URL }}"
-            echo "EXPO_PUBLIC_SUPABASE_ANON_KEY=${{ secrets.EXPO_PUBLIC_SUPABASE_ANON_KEY }}"
-          } > .env
+          printf 'EXPO_PUBLIC_SUPABASE_URL=%s\n' '${{ secrets.EXPO_PUBLIC_SUPABASE_URL }}' > .env
+          printf 'EXPO_PUBLIC_SUPABASE_ANON_KEY=%s\n' '${{ secrets.EXPO_PUBLIC_SUPABASE_ANON_KEY }}' >> .env
+
+      - name: Validate Supabase configuration
+        env:
+          SUPABASE_URL: ${{ secrets.EXPO_PUBLIC_SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.EXPO_PUBLIC_SUPABASE_ANON_KEY }}
+        run: |
+          test -n "$SUPABASE_URL" || { echo "Missing Supabase URL secret"; exit 1; }
+          test -n "$SUPABASE_KEY" || { echo "Missing Supabase key secret"; exit 1; }
+          case "$SUPABASE_URL" in https://*.supabase.co) ;; *) echo "Invalid Supabase URL format"; exit 1;; esac
 
       - name: Build APK
         working-directory: android
+        env:
+          EXPO_PUBLIC_SUPABASE_URL: ${{ secrets.EXPO_PUBLIC_SUPABASE_URL }}
+          EXPO_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.EXPO_PUBLIC_SUPABASE_ANON_KEY }}
         run: |
           chmod +x gradlew
           ./gradlew assembleRelease --no-daemon --no-build-cache
