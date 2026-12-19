@@ -2,7 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const HABITS_KEY = 'bodyreset.habits';
 const WATER_GOAL_KEY = 'bodyreset.waterGoal';
-export async function loadHabits() { try { const raw = await AsyncStorage.getItem(HABITS_KEY); return raw ? JSON.parse(raw) as boolean[] : [true, false, false]; } catch { return [true, false, false]; } }
+export async function loadHabits() { try { const raw = await AsyncStorage.getItem(HABITS_KEY); return raw ? JSON.parse(raw) as boolean[] : [false, false, false]; } catch { return [false, false, false]; } }
 export async function saveHabits(value: boolean[]) { await AsyncStorage.setItem(HABITS_KEY, JSON.stringify(value)); }
 export async function loadWaterGoal() { try { const value = await AsyncStorage.getItem(WATER_GOAL_KEY); return value ? Number(value) : 6; } catch { return 6; } }
 export async function saveWaterGoal(value: number) { await AsyncStorage.setItem(WATER_GOAL_KEY, String(value)); }
